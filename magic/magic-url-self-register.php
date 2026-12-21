@@ -44,6 +44,11 @@ abstract class DT_Magic_Url_Self_Register extends DT_Magic_Url_Base
             return new WP_Error( __METHOD__, 'Missing valid action', [ 'status' => 400 ] );
         }
 
+        // The theme's user_register hook links a new user to a contact named in these request fields.
+        if ( null !== $request->get_param( 'corresponds_to_contact' ) || null !== $request->get_param( 'corresponds_to_contact_id' ) ) {
+            return new WP_Error( __METHOD__, 'Unexpected parameter', [ 'status' => 400 ] );
+        }
+
         // join and create_child act on the stream named by the page's magic key, never on a posted id.
         if ( in_array( $action, [ 'join', 'create_child' ], true ) ) {
             $verified_parts = $this->magic->verify_rest_endpoint_permissions_on_post( $request, true );
@@ -108,11 +113,7 @@ abstract class DT_Magic_Url_Self_Register extends DT_Magic_Url_Base
         $contact_id = $this->_has_contact_id( $identity );
 
         if ( ! $contact_id ) {
-            $user = $this->_create_user( $name, $email );
-            if ( is_wp_error( $user ) ) {
-                return $user;
-            }
-            $contact_id = $user['corresponds_to_contact'];
+            $contact_id = $this->_create_user( $name, $email );
             if ( ! $contact_id ) {
                 return new WP_Error( __METHOD__, 'Failed to create a contact id', [ 'status' => 400 ] );
             }
@@ -220,8 +221,7 @@ abstract class DT_Magic_Url_Self_Register extends DT_Magic_Url_Base
 
         $contact_id = $this->_has_contact_id( $identity );
         if ( ! $contact_id ) {
-            $user = $this->_create_user( $name, $email );
-            $contact_id = $user['corresponds_to_contact'];
+            $contact_id = $this->_create_user( $name, $email );
             if ( ! $contact_id ) {
                 return [
                     'status' => 'FAIL',
@@ -276,45 +276,77 @@ abstract class DT_Magic_Url_Self_Register extends DT_Magic_Url_Base
         ];
     }
 
+    /**
+     * Finds or creates the contact a self-registered reporter reports as.
+     * New people get a `reporter` account, which has no Disciple.Tools permissions.
+     *
+     * @return int|false contact id
+     */
     public function _create_user( $name, $email ) {
-
-        $has_capabilities_to_this_site = true;
-        $user_id = $this->_query_for_user_id( $email );
-        dt_write_log( $user_id );
-        if ( is_multisite() ) {
-            $has_capabilities_to_this_site = $this->_test_if_user_is_site_member( $user_id );
-        }
-        if ( $user_id && $has_capabilities_to_this_site ) {
-            // @todo create a contact for the user
-
-            // check the meta_key for contact_id
-            // create a contact_id for the user
-            $identity = $this->build_identity( $email );
-
-            if ( isset( $identity['contact_ids'][0] ) ) {
-                return $identity['contact_ids'][0];
-            } else {
-                $contact_id = Disciple_Tools_Users::create_contact_for_user( $user_id );
-                if ( is_wp_error( $contact_id ) ) {
-                    return $contact_id;
-                }
-            }
-        }
-
-        $user_name = str_replace( ' ', '_', strtolower( $name ) );
-        $user_roles = [ 'reporter' ];
-
-        $current_user = wp_get_current_user();
-        $current_user->add_cap( 'create_users', true );
-        $current_user->add_cap( 'access_contacts', true );
-        $current_user->add_cap( 'create_contacts', true );
-        $current_user->add_cap( 'update_any_contacts', true );
-
-        $user = Disciple_Tools_Users::create_user( $user_name, $email, $name, $user_roles, null, null, true );
-        if ( is_wp_error( $user ) ) {
+        if ( ! is_email( $email ) ) {
             return false;
         }
-        return $user;
+
+        $user_id = $this->_query_for_user_id( $email );
+        if ( $user_id && ! is_user_member_of_blog( $user_id ) ) {
+            // An account from elsewhere on the network is not added to this site; it reports through a plain contact.
+            return $this->_create_reporter_contact( $name, $email );
+        }
+        if ( $user_id ) {
+            $contact_id = Disciple_Tools_Users::get_contact_for_user( $user_id );
+            if ( $contact_id && ! is_wp_error( $contact_id ) ) {
+                return (int) $contact_id;
+            }
+            return $this->_create_reporter_contact( $name, $email, $user_id );
+        }
+
+        $user_id = wp_insert_user( [
+            'user_login' => $this->_unique_user_login( $name, $email ),
+            'user_email' => $email,
+            'display_name' => $name,
+            'user_pass' => wp_generate_password( 24 ),
+            'role' => 'reporter',
+        ] );
+        if ( is_wp_error( $user_id ) ) {
+            return false;
+        }
+        return $this->_create_reporter_contact( $name, $email, $user_id );
+    }
+
+    private function _create_reporter_contact( $name, $email, $user_id = 0 ) {
+        $fields = [
+            'title' => ! empty( $name ) ? $name : $email,
+            'contact_email' => [ 'values' => [ [ 'value' => $email ] ] ],
+        ];
+        if ( $user_id ) {
+            $fields['type'] = 'user';
+            $fields['corresponds_to_user'] = $user_id;
+        }
+        $contact = DT_Posts::create_post( 'contacts', $fields, true, false );
+        if ( is_wp_error( $contact ) ) {
+            return false;
+        }
+        if ( $user_id ) {
+            update_user_option( $user_id, 'corresponds_to_contact', $contact['ID'] );
+        }
+        return (int) $contact['ID'];
+    }
+
+    private function _unique_user_login( $name, $email ) {
+        $base = sanitize_user( str_replace( ' ', '_', strtolower( $name ) ), true );
+        if ( empty( $base ) ) {
+            $base = sanitize_user( strstr( $email, '@', true ), true );
+        }
+        if ( empty( $base ) ) {
+            $base = 'reporter';
+        }
+        $login = $base;
+        $i = 1;
+        while ( username_exists( $login ) ) {
+            $i++;
+            $login = $base . $i;
+        }
+        return $login;
     }
 
     public function _test_if_user_is_site_member( $user_id ) : bool {
