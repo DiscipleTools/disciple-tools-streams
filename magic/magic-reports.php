@@ -1581,9 +1581,10 @@ class DT_Stream_Reports extends DT_Magic_Url_Base
 
         // validate
         $magic = $this->magic;
-        $post_id = $magic->get_post_id( $params['parts']['meta_key'], $params['parts']['public_key'] );
+        $public_key = $params['parts']['public_key'];
+        $post_id = empty( $public_key ) ? false : $magic->get_post_id( $this->meta_key, $public_key );
 
-        if ( ! $post_id ){
+        if ( ! $post_id || get_post_type( $post_id ) !== 'streams' ){
             return new WP_Error( __METHOD__, "Missing post record", [ 'status' => 400 ] );
         }
 
@@ -1672,8 +1673,8 @@ class DT_Stream_Reports extends DT_Magic_Url_Base
                 'parent_id' => null,
                 'post_id' => $post_id,
                 'post_type' => 'streams',
-                'type' => $params['parts']['root'],
-                'subtype' => $params['parts']['type'],
+                'type' => $this->root,
+                'subtype' => $this->type,
                 'payload' => [
                     'type' => $data['type'] // churches or baptisms
                 ],
@@ -2073,7 +2074,11 @@ class DT_Stream_Reports extends DT_Magic_Url_Base
     }
 
     public function delete_report( $params, $post_id ) {
-        $result = Disciple_Tools_Reports::delete( $params['report_id'] );
+        $report = Disciple_Tools_Reports::get( $params['report_id'] ?? 0, 'id' );
+        if ( empty( $report ) || (int) $report['post_id'] !== (int) $post_id || $report['type'] !== $this->root || $report['subtype'] !== $this->type ) {
+            return new WP_Error( __METHOD__, "Failed to delete report", [ 'status' => 400 ] );
+        }
+        $result = Disciple_Tools_Reports::delete( $report['id'] );
         if ( ! $result ) {
             return new WP_Error( __METHOD__, "Failed to delete report", [ 'status' => 400 ] );
         }
