@@ -153,7 +153,6 @@ abstract class DT_Magic_Url_Self_Register extends DT_Magic_Url_Base
             $app_meta_key => dt_create_unique_key(),
         ];
         $new_post = DT_Posts::create_post( $this->post_type, $fields, true, false );
-        dt_write_log( $new_post );
 
         $identity = $this->build_identity( $email );
         $send_result = $this->_send_to_user( $identity );
@@ -758,11 +757,9 @@ abstract class DT_Magic_Url_Self_Register extends DT_Magic_Url_Base
                         post_type_name: post_type_name
                     }
 
-                    console.log(form_data)
                     let new_panel = jQuery('#new-panel')
                     window.api_sr( 'register', form_data )
                         .done(function(response){
-                            console.log(response)
 
                             if ( response.status === 'EMAILED' ) {
                                 new_panel.empty().html(`
@@ -825,7 +822,6 @@ abstract class DT_Magic_Url_Self_Register extends DT_Magic_Url_Base
 
                     window.api_sr( 'retrieve', form_data )
                         .done(function(response){
-                            console.log(response)
                             if ( response ) {
                                 jQuery('#send-panel').empty().html(`
                                     If this email has a reporting link, we have sent it. Check your email inbox.<br>
@@ -911,7 +907,6 @@ abstract class DT_Magic_Url_Self_Register extends DT_Magic_Url_Base
 
                     window.api_sr( 'retrieve', form_data )
                         .done(function(response){
-                            console.log(response)
                             if ( response ) {
                                 jQuery('#send-panel').empty().html(`
                                     If this email has a reporting link, we have sent it. Check your email inbox.<br>
@@ -1020,7 +1015,6 @@ abstract class DT_Magic_Url_Self_Register extends DT_Magic_Url_Base
 
                     window.api_sr( 'join', form_data )
                         .done(function(response){
-                            console.log(response)
 
                             let new_panel = jQuery('#new-panel')
                             if ( response.status === 'EMAILED' ) {
@@ -1153,10 +1147,8 @@ abstract class DT_Magic_Url_Self_Register extends DT_Magic_Url_Base
                         post_type_name: post_type_name
                     }
 
-                    console.log(form_data)
                     window.api_sr( 'create_child', form_data )
                         .done(function(response){
-                            console.log(response)
 
                             let new_panel = jQuery('#new-panel')
                             if ( response.status === 'EMAILED' ) {
