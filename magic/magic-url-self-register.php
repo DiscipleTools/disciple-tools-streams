@@ -34,6 +34,26 @@ abstract class DT_Magic_Url_Self_Register extends DT_Magic_Url_Base
         $params = dt_recursive_sanitize_array( $params );
         $action = sanitize_text_field( wp_unslash( $params['action'] ) );
 
+        $actions_by_type = [
+            'access' => [ 'register', 'retrieve' ],
+            'retrieve' => [ 'retrieve' ],
+            'join' => [ 'join' ],
+            'create_child' => [ 'create_child' ],
+        ];
+        if ( ! in_array( $action, $actions_by_type[ $this->type ] ?? [], true ) ) {
+            return new WP_Error( __METHOD__, 'Missing valid action', [ 'status' => 400 ] );
+        }
+
+        // join and create_child act on the stream named by the page's magic key, never on a posted id.
+        if ( in_array( $action, [ 'join', 'create_child' ], true ) ) {
+            $verified_parts = $this->magic->verify_rest_endpoint_permissions_on_post( $request, true );
+            if ( ! $verified_parts ) {
+                return new WP_Error( __METHOD__, 'Invalid link', [ 'status' => 403 ] );
+            }
+            $params['parts']['post_type'] = $this->post_type;
+            $params['parts']['post_id'] = (int) $verified_parts['post_id'];
+        }
+
         switch ( $action ) {
             case 'retrieve':
                 return $this->retrieve( $params['data'] );
@@ -109,7 +129,7 @@ abstract class DT_Magic_Url_Self_Register extends DT_Magic_Url_Base
             ],
             $app_meta_key => dt_create_unique_key(),
         ];
-        $new_post = DT_Posts::create_post( $parts['post_type'], $fields, true, false );
+        $new_post = DT_Posts::create_post( $this->post_type, $fields, true, false );
         dt_write_log( $new_post );
 
         $identity = $this->build_identity( $email );
@@ -178,7 +198,6 @@ abstract class DT_Magic_Url_Self_Register extends DT_Magic_Url_Base
         return [
             'status' => 'EMAILED',
             'url' => trailingslashit( site_url() ) . $this->app_url . $app_key,
-            'message' => $updated_post
         ];
     }
 
@@ -238,7 +257,6 @@ abstract class DT_Magic_Url_Self_Register extends DT_Magic_Url_Base
         return [
             'status' => 'EMAILED',
             'url' => trailingslashit( site_url() ) . $this->app_url . $new_post[$app_meta_key],
-            'message' => $new_post
         ];
     }
 
