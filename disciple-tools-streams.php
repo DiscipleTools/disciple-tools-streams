@@ -126,6 +126,10 @@ class DT_Streams {
         require_once( 'post-type/bulk-list-extension.php' );
         require_once( 'magic/magic-url-self-register.php' );
         require_once( 'admin/customize-site-linking.php' );
+        require_once( 'admin/remove-self-register-caps.php' );
+        if ( is_admin() ) {
+            require_once( 'admin/settings-tab.php' );
+        }
 
         /* metrics */
         require_once( 'metrics/charts-loader.php' );

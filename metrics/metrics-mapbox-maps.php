@@ -120,7 +120,7 @@ class DT_Metrics_Mapbox_Streams_Maps extends DT_Metrics_Chart_Base
         if ( ! isset( $params['post_type'] ) || empty( $params['post_type'] ) ) {
             return new WP_Error( __METHOD__, "Missing Post Types", [ 'status' => 400 ] );
         }
-        $post_type = $params['post_type'];
+        $post_type = $this->post_type;
         $query = ( isset( $params["query"] ) && !empty( $params["query"] ) ) ? $params["query"] : [];
         $query = dt_array_merge_recursive_distinct( $query, $this->base_filter );
 
@@ -137,7 +137,7 @@ class DT_Metrics_Mapbox_Streams_Maps extends DT_Metrics_Chart_Base
         if ( ! isset( $params['post_type'] ) || empty( $params['post_type'] ) ) {
             return new WP_Error( __METHOD__, "Missing Post Types", [ 'status' => 400 ] );
         }
-        $post_type = $params['post_type'];
+        $post_type = $this->post_type;
         $query = ( isset( $params["query"] ) && !empty( $params["query"] ) ) ? $params["query"] : [];
         $query = dt_array_merge_recursive_distinct( $query, $this->base_filter );
         $results = Disciple_Tools_Mapping_Queries::query_location_grid_meta_totals( $post_type, $query );
@@ -151,6 +151,9 @@ class DT_Metrics_Mapbox_Streams_Maps extends DT_Metrics_Chart_Base
     }
 
     public function get_list_by_grid_id( WP_REST_Request $request ) {
+        if ( !$this->has_permission() ){
+            return new WP_Error( __METHOD__, "Missing Permissions", [ 'status' => 400 ] );
+        }
         $params = $request->get_json_params() ?? $request->get_body_params();
         if ( ! isset( $params['grid_id'] ) || empty( $params['grid_id'] ) ) {
             return new WP_Error( __METHOD__, "Missing Post Types", [ 'status' => 400 ] );
@@ -160,7 +163,7 @@ class DT_Metrics_Mapbox_Streams_Maps extends DT_Metrics_Chart_Base
         if ( ! isset( $params['post_type'] ) || empty( $params['post_type'] ) ) {
             return new WP_Error( __METHOD__, "Missing Post Types", [ 'status' => 400 ] );
         }
-        $post_type = $params['post_type'];
+        $post_type = $this->post_type;
         $query = ( isset( $params["query"] ) && !empty( $params["query"] ) ) ? $params["query"] : [];
         $query = dt_array_merge_recursive_distinct( $query, $this->base_filter );
 
@@ -180,7 +183,7 @@ class DT_Metrics_Mapbox_Streams_Maps extends DT_Metrics_Chart_Base
         if ( ! isset( $params['post_type'] ) || empty( $params['post_type'] ) ) {
             return new WP_Error( __METHOD__, "Missing Post Types", [ 'status' => 400 ] );
         }
-        $post_type = $params['post_type'];
+        $post_type = $this->post_type;
         $query = ( isset( $params["query"] ) && !empty( $params["query"] ) ) ? $params["query"] : [];
         $query = dt_array_merge_recursive_distinct( $query, $this->base_filter );
 

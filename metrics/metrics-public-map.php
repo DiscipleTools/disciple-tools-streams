@@ -48,9 +48,11 @@ class DT_Streams_Metrics_Public_Map extends DT_Metrics_Chart_Base
             'current_user_login' => wp_get_current_user()->user_login,
             'current_user_id' => get_current_user_id(),
             'magic_link' => $this->magic_link,
+            'enabled' => DT_Streams_Map::is_enabled(),
             'translations' => [
                 "title" => $this->title,
-                "copy" => __( "Copy Public URL", 'zume-public-heatmap' )
+                "copy" => __( "Copy Public URL", 'zume-public-heatmap' ),
+                "disabled" => __( 'The public reports map is turned off. An administrator can turn it on in Extensions (D.T) > Streams.', 'disciple-tools-streams' ),
             ]
         ];
         ?>
@@ -69,6 +71,11 @@ class DT_Streams_Metrics_Public_Map extends DT_Metrics_Chart_Base
                       <hr style="max-width:100%;">
                       <div id="heatmap"></div>
                     `)
+
+                if ( ! jsObject.enabled ) {
+                    jQuery('#chart').html(`<p>${window.lodash.escape( jsObject.translations.disabled )}</p>`)
+                    return
+                }
 
                 jQuery('#heatmap').html(`<iframe width="100%" height="${window.innerHeight - 190}" src="${jsObject.magic_link}" style="border:0" allowfullscreen=""></iframe>`)
                 jQuery(document).ready(function(){

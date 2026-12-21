@@ -20,7 +20,14 @@ class DT_Streams_Map extends DT_Magic_Url_Base
         return self::$_instance;
     } // End instance()
 
+    public static function is_enabled() : bool {
+        return (bool) get_option( 'dt_streams_public_map_enabled', false );
+    }
+
     public function __construct() {
+        if ( ! self::is_enabled() ) {
+            return;
+        }
         parent::__construct();
 
         $url = dt_get_url_path();
@@ -81,7 +88,6 @@ class DT_Streams_Map extends DT_Magic_Url_Base
         <script>
             let jsObject = [<?php echo json_encode([
                 'map_key' => DT_Mapbox_API::get_key(),
-                'ipstack' => DT_Ipstack_API::get_key(),
                 'mirror_url' => dt_get_location_grid_mirror( true ),
                 'root' => esc_url_raw( rest_url() ),
                 'years' => $this->get_years(),
@@ -486,6 +492,7 @@ class DT_Streams_Map extends DT_Magic_Url_Base
                 [
                     'methods'  => WP_REST_Server::CREATABLE,
                     'callback' => [ $this, 'endpoint' ],
+                    'permission_callback' => '__return_true',
                 ],
             ]
         );
@@ -521,18 +528,21 @@ class DT_Streams_Map extends DT_Magic_Url_Base
             dt_write_log( $time_end );
         }
 
+        // Reports are totalled per admin2 area (or the nearest level above) and placed at the area's center.
         $results = $wpdb->get_results(
-            "SELECT * 
-                FROM $wpdb->dt_reports 
-                WHERE type = 'streams_app' 
-                  AND subtype = 'report' 
+            "SELECT area.grid_id, area.longitude, area.latitude, r.value, r.payload, r.time_begin, r.time_end
+                FROM $wpdb->dt_reports r
+                JOIN $wpdb->dt_location_grid lg ON lg.grid_id = r.grid_id
+                JOIN $wpdb->dt_location_grid area ON area.grid_id = COALESCE( lg.admin2_grid_id, lg.admin1_grid_id, lg.admin0_grid_id )
+                WHERE r.type = 'streams_app'
+                  AND r.subtype = 'report'
                   ;", ARRAY_A );
 
         if ( empty( $results ) ) {
             return $this->_empty_geojson();
         }
 
-        $features = [];
+        $totals = [];
         foreach ( $results as $result ) {
             $payload = maybe_unserialize( $result['payload'] );
             $time = $result['time_end'];
@@ -543,20 +553,36 @@ class DT_Streams_Map extends DT_Magic_Url_Base
                 continue;
             }
             $year = gmdate( 'Y', $time );
+            $type = $payload['type'] ?? '';
+            $key = $result['grid_id'] . '|' . $type . '|' . $year;
+            if ( ! isset( $totals[ $key ] ) ) {
+                $totals[ $key ] = [
+                    'value' => 0,
+                    'type' => $type,
+                    'year' => $year,
+                    'grid_id' => $result['grid_id'],
+                    'lng' => (float) $result['longitude'],
+                    'lat' => (float) $result['latitude'],
+                ];
+            }
+            $totals[ $key ]['value'] += (int) $result['value'];
+        }
+
+        $features = [];
+        foreach ( $totals as $total ) {
             $features[] = array(
                 'type' => 'Feature',
                 'properties' => array(
-                    'value' => $result['value'],
-                    'type' => $payload['type'] ?? '',
-                    'year' => $year,
-                    'label' => $result['label'],
-                    'grid_id' => $result['grid_id']
+                    'value' => $total['value'],
+                    'type' => $total['type'],
+                    'year' => $total['year'],
+                    'grid_id' => $total['grid_id']
                 ),
                 'geometry' => array(
                     'type' => 'Point',
                     'coordinates' => array(
-                        (float) $result['lng'],
-                        (float) $result['lat'],
+                        $total['lng'],
+                        $total['lat'],
                         1
                     ),
                 ),
