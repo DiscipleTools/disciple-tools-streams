@@ -1379,7 +1379,7 @@ class DT_Stream_Reports extends DT_Magic_Url_Base
                             <div class="cell">
                                 <div class="grid-x">
                                     <div class="cell center">
-                                        <span class="stat-heading">${v.title}</span>
+                                        <span class="stat-heading">${window.lodash.escape( v.title )}</span>
                                     </div>
                                 </div>
                             </div>

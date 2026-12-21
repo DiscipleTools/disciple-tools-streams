@@ -394,7 +394,7 @@ jQuery(document).ready(function($) {
                             let inner_list = $('#report-list-'+window.lodash.escape( i ))
                             $.each(v, function(ii,vv){
                                 inner_list.append(`
-                                <tr><td>${window.lodash.escape( vv.value )} total ${window.lodash.escape( vv.payload.type )} in ${window.lodash.escape( vv.label )} (<a href="${wpApiShare.site_url}/streams/${vv.post_id}">${vv.title}</a>)</td><td style="vertical-align: middle;"></td></tr>
+                                <tr><td>${window.lodash.escape( vv.value )} total ${window.lodash.escape( vv.payload.type )} in ${window.lodash.escape( vv.label )} (<a href="${wpApiShare.site_url}/streams/${window.lodash.escape( vv.post_id )}">${window.lodash.escape( vv.title )}</a>)</td><td style="vertical-align: middle;"></td></tr>
                             `)
                             })
                         })
