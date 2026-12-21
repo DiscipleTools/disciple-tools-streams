@@ -57,6 +57,7 @@ class DT_Stream_Reports extends DT_Magic_Url_Base
         if ( $this->type !== $this->parts['type'] ){
             return;
         }
+        $this->magic->determine_post_id( $this->parts );
 
         $this->magic_url = site_url() . '/' . $this->parts['root'] . '/' . $this->parts['type'] . '/' . $this->parts['public_key'] . '/';
 
