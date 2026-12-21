@@ -88,7 +88,6 @@ class DT_Streams_Map extends DT_Magic_Url_Base
         <script>
             let jsObject = [<?php echo json_encode([
                 'map_key' => DT_Mapbox_API::get_key(),
-                'ipstack' => DT_Ipstack_API::get_key(),
                 'mirror_url' => dt_get_location_grid_mirror( true ),
                 'root' => esc_url_raw( rest_url() ),
                 'years' => $this->get_years(),
