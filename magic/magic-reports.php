@@ -423,6 +423,42 @@ class DT_Stream_Reports extends DT_Magic_Url_Base
                 bottom: 10px;
                 width:100%;
             }
+            /* slide-in panels */
+            .slide-panel {
+                --panel-closed: translateX(-100%);
+                position: fixed;
+                inset: 0 auto 0 0;
+                z-index: 15;
+                width: 250px;
+                max-width: 100%;
+                height: 100%;
+                max-height: none;
+                margin: 0;
+                padding: 0;
+                border: 0;
+                background: #e6e6e6;
+                box-shadow: 0 0 10px rgba(10, 10, 10, .7);
+                overflow-y: auto;
+                overscroll-behavior: contain;
+                transform: var(--panel-closed);
+                transition: transform .3s ease, display .3s allow-discrete, overlay .3s allow-discrete;
+            }
+            .slide-panel[open] {
+                transform: none;
+            }
+            @starting-style {
+                .slide-panel[open] {
+                    transform: var(--panel-closed);
+                }
+            }
+            .slide-panel::backdrop {
+                background: rgba(255, 255, 255, .25);
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .slide-panel {
+                    transition: none;
+                }
+            }
             .float-right {
                 float:right;
             }
@@ -772,43 +808,59 @@ class DT_Stream_Reports extends DT_Magic_Url_Base
         $actions = $this->magic->list_actions( $this->type );
         $has_children = $this->has_children;
         ?>
-        <!-- off canvas menus -->
-        <div class="off-canvas-wrapper">
-            <!-- Left Canvas -->
-            <div class="off-canvas position-left" id="offCanvasLeft" data-off-canvas data-transition="push">
-                <button class="close-button" aria-label="Close alert" type="button" data-close>
-                    <span aria-hidden="true">&times;</span>
-                </button>
-                <div class="grid-x grid-padding-x menu-list" style="padding:1em">
-                    <div class="cell"><br><br></div>
-                    <?php
-                    foreach ( $actions as $action => $label ) {
-                        if ( substr( $action, 0, 1 ) === '_' ) {
-                            continue;
-                        }
-                        if ( 'children' === $action && ! $has_children ) {
-                            continue;
-                        }
-                        ?>
-                        <div class="cell menu-list-item"><a href="<?php echo esc_url( $this->magic_url . $action ) ?>"><h3><i class="<?php echo esc_attr( $this->action_icons( $action ) ) ?>"></i> <?php echo esc_html( $label ) ?></h3></a></div>
-                        <?php
+        <!-- menu -->
+        <dialog class="slide-panel" id="offCanvasLeft" aria-label="<?php esc_attr_e( 'Menu', 'disciple-tools-streams' ) ?>">
+            <button class="close-button" aria-label="<?php esc_attr_e( 'Close menu', 'disciple-tools-streams' ) ?>" type="button" data-panel-close>
+                <span aria-hidden="true">&times;</span>
+            </button>
+            <div class="grid-x grid-padding-x menu-list" style="padding:1em">
+                <div class="cell"><br><br></div>
+                <?php
+                foreach ( $actions as $action => $label ) {
+                    if ( substr( $action, 0, 1 ) === '_' ) {
+                        continue;
+                    }
+                    if ( 'children' === $action && ! $has_children ) {
+                        continue;
                     }
                     ?>
-                    <br><br>
-                </div>
-                <div class="grid-x grid-padding-x menu-list" id="bottom-login">
-                    <div class="cell menu-list-item center">
-                        <a href="<?php echo esc_url( site_url() . '/settings' ) ?>">Login</a>
-                    </div>
+                    <div class="cell menu-list-item"><a href="<?php echo esc_url( $this->magic_url . $action ) ?>"><h3><i class="<?php echo esc_attr( $this->action_icons( $action ) ) ?>"></i> <?php echo esc_html( $label ) ?></h3></a></div>
+                    <?php
+                }
+                ?>
+                <br><br>
+            </div>
+            <div class="grid-x grid-padding-x menu-list" id="bottom-login">
+                <div class="cell menu-list-item center">
+                    <a href="<?php echo esc_url( site_url() . '/settings' ) ?>">Login</a>
                 </div>
             </div>
-        </div>
+        </dialog>
         <div class="grid-x">
             <div class="cell" id="top-bar">
-                <button type="button" style="" id="menu-icon" data-open="offCanvasLeft"><i class="fi-list"></i></button>
+                <button type="button" style="" id="menu-icon" data-panel-open="offCanvasLeft" aria-label="<?php esc_attr_e( 'Menu', 'disciple-tools-streams' ) ?>"><i class="fi-list"></i></button>
                 <div id="title"></div>
             </div>
         </div>
+        <script>
+            /* Slide-in panels: a <dialog class="slide-panel"> opened with data-panel-open="id" and closed with data-panel-close, a click outside it or Escape. */
+            document.addEventListener('click', (e) => {
+              const opener = e.target.closest('[data-panel-open]')
+              if ( opener ) {
+                document.getElementById( opener.dataset.panelOpen ).showModal()
+                return
+              }
+              const panel = e.target.closest('dialog.slide-panel')
+              if ( !panel ) {
+                return
+              }
+              const box = panel.getBoundingClientRect()
+              const outside = e.target === panel && ( e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom )
+              if ( outside || e.target.closest('[data-panel-close]') ) {
+                panel.close()
+              }
+            })
+        </script>
         <?php
     }
 
