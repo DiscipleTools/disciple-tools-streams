@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Disciple Tools Plugins\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/disciple-tools-"
 "streams\n"
-"POT-Creation-Date: 2024-02-01T07:47:42+00:00\n"
+"POT-Creation-Date: 2026-12-22T14:05:26+00:00\n"
 "PO-Revision-Date: 2023-08-17 15:48+0000\n"
 "Last-Translator: nesrine <nesrine0325@gmail.com>\n"
 "Language-Team: Arabic <https://translate.disciple.tools/projects/disciple-"
@@ -17,46 +17,58 @@ msgstr ""
 "X-Generator: Weblate 4.14.1\n"
 
 #. Author URI of the plugin
+#: disciple-tools-streams.php:9
 msgid "https://github.com/DiscipleTools"
 msgstr "https://github.com/DiscipleTools"
 
-#: magic/magic-reports.php:121
+#: magic/magic-reports.php:124
 msgid "Reports"
 msgstr "التقارير"
 
-#: magic/magic-reports.php:122
+#: magic/magic-reports.php:125
 #, fuzzy
 #| msgid "Site Reports"
 msgid "Child Reports"
 msgstr "تقارير الموقع"
 
-#: magic/magic-reports.php:158 magic/magic-reports.php:211
+#: magic/magic-reports.php:161 magic/magic-reports.php:214
 msgid "Total Baptisms"
 msgstr "مجموع المعموديات"
 
-#: magic/magic-reports.php:159 magic/magic-reports.php:212
+#: magic/magic-reports.php:162 magic/magic-reports.php:215
 msgid "Total Disciples"
 msgstr "مجموع التلاميذ"
 
-#: magic/magic-reports.php:160 magic/magic-reports.php:213
+#: magic/magic-reports.php:163 magic/magic-reports.php:216
 msgid "Total Churches"
 msgstr "مجموع الكنائس"
 
-#: magic/magic-reports.php:161 magic/magic-reports.php:214
+#: magic/magic-reports.php:164 magic/magic-reports.php:217
 msgid "Countries"
 msgstr "بلدان"
 
-#: magic/magic-reports.php:162 magic/magic-reports.php:215
+#: magic/magic-reports.php:165 magic/magic-reports.php:218
 msgid "States"
 msgstr "تنص على"
 
-#: magic/magic-reports.php:163 magic/magic-reports.php:216
+#: magic/magic-reports.php:166 magic/magic-reports.php:219
 msgid "Counties"
 msgstr "المقاطعات"
 
-#: magic/magic-reports.php:484
+#: magic/magic-reports.php:579
 msgid "Add Report"
 msgstr "إضافة تقرير"
+
+#: magic/magic-reports.php:868 magic/magic-reports.php:870
+#: magic/magic-reports.php:893
+msgid "Menu"
+msgstr ""
+
+#: magic/magic-reports.php:871
+#, fuzzy
+#| msgid "Close"
+msgid "Close menu"
+msgstr "غلق"
 
 #: metrics/-metrics-mapbox-personal-maps.php:30
 msgid "Streams Maps"
@@ -74,6 +86,12 @@ msgstr "تيارات"
 #: metrics/metrics-mapbox-maps.php:30
 msgid "Streams Map"
 msgstr "خريطة تيارات"
+
+#: metrics/metrics-public-map.php:55
+msgid ""
+"The public reports map is turned off. An administrator can turn it on in "
+"Extensions (D.T) > Streams."
+msgstr ""
 
 #: post-type/streams-post-type.php:66 post-type/streams-post-type.php:482
 msgid "Stream"
@@ -364,13 +382,13 @@ msgstr "روابط"
 msgid "Other"
 msgstr "أخرى"
 
-#: post-type/streams-post-type.php:954
+#: post-type/streams-post-type.php:953
 msgctxt "List Filters"
 msgid "Assigned to me"
 msgstr "تعيين لي"
 
-#: post-type/streams-post-type.php:962 post-type/streams-post-type.php:1021
-#: post-type/streams-post-type.php:1029
+#: post-type/streams-post-type.php:961 post-type/streams-post-type.php:1020
+#: post-type/streams-post-type.php:1028
 msgctxt "List Filters"
 msgid "All"
 msgstr "الكل"
@@ -612,9 +630,6 @@ msgstr "الكل"
 #~ msgstr ""
 #~ "في الحقل \"قائمة الأعضاء\" ، اكتب اسم جهة اتصال موجودة لإضافتها إلى هذا "
 #~ "التدريب."
-
-#~ msgid "Close"
-#~ msgstr "غلق"
 
 #~ msgid "Removed %1$s: %2$s"
 #~ msgstr "تمت إزالة٪ 1 $ s:٪ 2 $ s"

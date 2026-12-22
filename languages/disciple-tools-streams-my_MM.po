@@ -3,10 +3,11 @@ msgstr ""
 "Project-Id-Version: Disciple Tools Plugins\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/disciple-tools-"
 "streams\n"
-"POT-Creation-Date: 2024-02-01T07:47:42+00:00\n"
+"POT-Creation-Date: 2026-12-22T14:05:26+00:00\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
-"Language-Team: \n"
+"Language-Team: Burmese <https://translate.disciple.tools/projects/disciple-"
+"tools/disciple-tools-stream/my_MM/>\n"
 "Language: my\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -14,50 +15,62 @@ msgstr ""
 "X-Generator: Poedit 3.2.2\n"
 
 #. Author URI of the plugin
+#: disciple-tools-streams.php:9
 msgid "https://github.com/DiscipleTools"
 msgstr "https://github.com/DiscipleTools"
 
-#: magic/magic-reports.php:121
+#: magic/magic-reports.php:124
 msgid "Reports"
 msgstr "အစီရင်ခံစာများ"
 
-#: magic/magic-reports.php:122
+#: magic/magic-reports.php:125
 #, fuzzy
 #| msgid "Site Reports"
 msgid "Child Reports"
 msgstr "ဆိုဒ်အစီရင်ခံစာများ"
 
-#: magic/magic-reports.php:158 magic/magic-reports.php:211
+#: magic/magic-reports.php:161 magic/magic-reports.php:214
 msgid "Total Baptisms"
 msgstr "စုစုပေါင်းနှစ်ခြင်းခံခြင်း"
 
-#: magic/magic-reports.php:159 magic/magic-reports.php:212
+#: magic/magic-reports.php:162 magic/magic-reports.php:215
 #, fuzzy
 #| msgid "Key Disciples"
 msgid "Total Disciples"
 msgstr "အဓိကတပည့်များ"
 
-#: magic/magic-reports.php:160 magic/magic-reports.php:213
+#: magic/magic-reports.php:163 magic/magic-reports.php:216
 #, fuzzy
 #| msgid "Churches"
 msgid "Total Churches"
 msgstr "အသင်းတော်များ"
 
-#: magic/magic-reports.php:161 magic/magic-reports.php:214
+#: magic/magic-reports.php:164 magic/magic-reports.php:217
 msgid "Countries"
 msgstr "နိုင်ငံများ"
 
-#: magic/magic-reports.php:162 magic/magic-reports.php:215
+#: magic/magic-reports.php:165 magic/magic-reports.php:218
 msgid "States"
 msgstr "ပြည်နယ်များ"
 
-#: magic/magic-reports.php:163 magic/magic-reports.php:216
+#: magic/magic-reports.php:166 magic/magic-reports.php:219
 msgid "Counties"
 msgstr "County"
 
-#: magic/magic-reports.php:484
+#: magic/magic-reports.php:579
 msgid "Add Report"
 msgstr "အစီရင်ခံစာထည့်ပါ"
+
+#: magic/magic-reports.php:868 magic/magic-reports.php:870
+#: magic/magic-reports.php:893
+msgid "Menu"
+msgstr ""
+
+#: magic/magic-reports.php:871
+#, fuzzy
+#| msgid "Close"
+msgid "Close menu"
+msgstr "ပိတ်"
 
 #: metrics/-metrics-mapbox-personal-maps.php:30
 msgid "Streams Maps"
@@ -77,6 +90,12 @@ msgstr "စီး"
 #| msgid "Streams Maps"
 msgid "Streams Map"
 msgstr "မြေပုံများ streams"
+
+#: metrics/metrics-public-map.php:55
+msgid ""
+"The public reports map is turned off. An administrator can turn it on in "
+"Extensions (D.T) > Streams."
+msgstr ""
 
 #: post-type/streams-post-type.php:66 post-type/streams-post-type.php:482
 msgid "Stream"
@@ -383,13 +402,13 @@ msgstr "ဆက်သွယ်မှုများ"
 msgid "Other"
 msgstr "အခြား"
 
-#: post-type/streams-post-type.php:954
+#: post-type/streams-post-type.php:953
 msgctxt "List Filters"
 msgid "Assigned to me"
 msgstr "ငါ့ကိုဖို့တာဝန်"
 
-#: post-type/streams-post-type.php:962 post-type/streams-post-type.php:1021
-#: post-type/streams-post-type.php:1029
+#: post-type/streams-post-type.php:961 post-type/streams-post-type.php:1020
+#: post-type/streams-post-type.php:1028
 msgctxt "List Filters"
 msgid "All"
 msgstr "အားလုံး"
@@ -624,9 +643,6 @@ msgstr "အားလုံး"
 #~ "In the 'Member List' field, type the name of an existing contact to add "
 #~ "them to this training."
 #~ msgstr "'အသင်းဝင်စာရင်း' အကွက်ထဲတွင်ဤသင်တန်းသို့သူတို့ကိုထည့်ရန်ရှိပြီးသားအဆက်အသွယ်၏အမည်ကိုရိုက်ပါ။"
-
-#~ msgid "Close"
-#~ msgstr "ပိတ်"
 
 #~ msgid "Removed %1$s: %2$s"
 #~ msgstr "%1$s ဖယ်ရှားပြီး %2$s"
