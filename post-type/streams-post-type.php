@@ -745,7 +745,7 @@ class DT_Stream_Base extends DT_Module_Base {
         if ( sizeof( $leaders ) > intval( $leader_total ) ){
             update_post_meta( $stream_id, 'leader_total', sizeof( $leaders ) );
         } elseif ( $action === "removed" ){
-            update_post_meta( $stream_id, 'leader_total', intval( $leader_total - 1 ) );
+            update_post_meta( $stream_id, 'leader_total', intval( $leader_total ) - 1 );
         }
     }
 

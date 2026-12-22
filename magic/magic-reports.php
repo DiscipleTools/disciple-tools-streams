@@ -13,6 +13,8 @@ class DT_Stream_Reports extends DT_Magic_Url_Base
     public $type_name = 'Stream Report';
     private $meta_key = '';
     public $magic_url;
+    public $post_id;
+    public $post;
     public $has_children = false;
     public $show_bulk_send = true;
     public $show_app_tile = true; // show this magic link in the Apps tile on the post record
@@ -1854,6 +1856,10 @@ class DT_Stream_Reports extends DT_Magic_Url_Base
             if ( empty( $result['grid_id'] ) ) {
                 continue;
             }
+
+            $result['admin0_grid_id'] = $result['admin0_grid_id'] ?? '';
+            $result['admin1_grid_id'] = $result['admin1_grid_id'] ?? '';
+            $result['admin2_grid_id'] = $result['admin2_grid_id'] ?? '';
 
             // set levels
             if ( ! isset( $countries[$year] ) ) {
