@@ -409,19 +409,111 @@ class DT_Stream_Reports extends DT_Magic_Url_Base
                 font-size:2.5em;
                 color:black;
             }
-            .menu-list-item {
-                border-top: 1px solid lightgrey;
-                border-bottom: 1px solid lightgrey;
-                padding-top: 1em;
-                padding-bottom: 1em;
+            /* slide-in panels, styled like the theme's mobile menu */
+            .slide-panel {
+                --panel-closed: translateX(-100%);
+                position: fixed;
+                inset: 0 auto 0 0;
+                z-index: 15;
+                width: min(85vw, 20rem);
+                max-width: 100%;
+                height: 100%;
+                max-height: none;
+                margin: 0;
+                padding: 0;
+                border: 0;
+                background: white;
+                color: #0a0a0a;
+                box-shadow: 0 0 1.5rem rgba(10, 10, 10, .25);
+                overflow-y: auto;
+                overscroll-behavior: contain;
+                transform: var(--panel-closed);
+                transition: transform .25s ease, display .25s allow-discrete, overlay .25s allow-discrete;
             }
-            .menu-list-item:hover {
-                background-color: WhiteSmoke;
+            .slide-panel[open] {
+                transform: none;
             }
-            #bottom-login {
-                position: absolute;
-                bottom: 10px;
-                width:100%;
+            @starting-style {
+                .slide-panel[open] {
+                    transform: var(--panel-closed);
+                }
+            }
+            .slide-panel::backdrop {
+                background: rgba(10, 10, 10, .45);
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .slide-panel {
+                    transition: none;
+                }
+            }
+            .slide-panel-header {
+                position: sticky;
+                top: 0;
+                z-index: 1;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: .5rem;
+                min-height: 45px;
+                padding: 0 .25rem 0 1.25rem;
+                background: #3f729b;
+                color: white;
+            }
+            .slide-panel-title {
+                margin: 0;
+                font-size: 1.125rem;
+                font-weight: 600;
+                line-height: 1.3;
+            }
+            .slide-panel .slide-panel-close {
+                flex: none;
+                width: 2.5rem;
+                height: 2.5rem;
+                border-radius: 50%;
+                color: inherit;
+                font-size: 1.75rem;
+                line-height: 1;
+                cursor: pointer;
+            }
+            .slide-panel .slide-panel-close:hover,
+            .slide-panel .slide-panel-close:focus-visible {
+                background: rgba(255, 255, 255, .15);
+            }
+            .slide-panel-menu {
+                margin: 0;
+                padding: .5rem 0 1rem;
+                list-style: none;
+            }
+            .slide-panel-menu a {
+                display: flex;
+                align-items: center;
+                gap: .75rem;
+                min-height: 2.75rem;
+                padding: .5rem 1.25rem;
+                border-inline-start: 3px solid transparent;
+                color: #0a0a0a;
+                line-height: 1.3;
+            }
+            .slide-panel-menu a:hover,
+            .slide-panel-menu a:focus-visible {
+                background: #f2f2f2;
+            }
+            .slide-panel-menu a[aria-current="page"] {
+                border-inline-start-color: #3f729b;
+                background: rgba(63, 114, 155, .08);
+                color: #3f729b;
+                font-weight: 600;
+            }
+            .slide-panel-menu i {
+                width: 1.25rem;
+                color: #555;
+                font-size: 1.25rem;
+                line-height: 1;
+                text-align: center;
+            }
+            .slide-panel-menu hr {
+                margin: .5rem 1.25rem;
+                border-color: #e6e6e6;
             }
             .float-right {
                 float:right;
@@ -772,43 +864,55 @@ class DT_Stream_Reports extends DT_Magic_Url_Base
         $actions = $this->magic->list_actions( $this->type );
         $has_children = $this->has_children;
         ?>
-        <!-- off canvas menus -->
-        <div class="off-canvas-wrapper">
-            <!-- Left Canvas -->
-            <div class="off-canvas position-left" id="offCanvasLeft" data-off-canvas data-transition="push">
-                <button class="close-button" aria-label="Close alert" type="button" data-close>
-                    <span aria-hidden="true">&times;</span>
-                </button>
-                <div class="grid-x grid-padding-x menu-list" style="padding:1em">
-                    <div class="cell"><br><br></div>
-                    <?php
-                    foreach ( $actions as $action => $label ) {
-                        if ( substr( $action, 0, 1 ) === '_' ) {
-                            continue;
-                        }
-                        if ( 'children' === $action && ! $has_children ) {
-                            continue;
-                        }
-                        ?>
-                        <div class="cell menu-list-item"><a href="<?php echo esc_url( $this->magic_url . $action ) ?>"><h3><i class="<?php echo esc_attr( $this->action_icons( $action ) ) ?>"></i> <?php echo esc_html( $label ) ?></h3></a></div>
-                        <?php
+        <!-- menu -->
+        <dialog class="slide-panel" id="offCanvasLeft" aria-label="<?php esc_attr_e( 'Menu', 'disciple-tools-streams' ) ?>">
+            <div class="slide-panel-header">
+                <span class="slide-panel-title"><?php esc_html_e( 'Menu', 'disciple-tools-streams' ) ?></span>
+                <button class="slide-panel-close" type="button" data-panel-close aria-label="<?php esc_attr_e( 'Close menu', 'disciple-tools-streams' ) ?>"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <ul class="slide-panel-menu">
+                <?php
+                foreach ( $actions as $action => $label ) {
+                    if ( substr( $action, 0, 1 ) === '_' ) {
+                        continue;
+                    }
+                    if ( 'children' === $action && ! $has_children ) {
+                        continue;
                     }
                     ?>
-                    <br><br>
-                </div>
-                <div class="grid-x grid-padding-x menu-list" id="bottom-login">
-                    <div class="cell menu-list-item center">
-                        <a href="<?php echo esc_url( site_url() . '/settings' ) ?>">Login</a>
-                    </div>
-                </div>
-            </div>
-        </div>
+                    <li><a href="<?php echo esc_url( $this->magic_url . $action ) ?>"<?php echo $action === $this->parts['action'] ? ' aria-current="page"' : '' ?>><i class="<?php echo esc_attr( $this->action_icons( $action ) ) ?>"></i> <?php echo esc_html( $label ) ?></a></li>
+                    <?php
+                }
+                ?>
+                <li><hr></li>
+                <li><a href="<?php echo esc_url( site_url() . '/settings' ) ?>"><i class="fi-torso"></i> Login</a></li>
+            </ul>
+        </dialog>
         <div class="grid-x">
             <div class="cell" id="top-bar">
-                <button type="button" style="" id="menu-icon" data-open="offCanvasLeft"><i class="fi-list"></i></button>
+                <button type="button" style="" id="menu-icon" data-panel-open="offCanvasLeft" aria-label="<?php esc_attr_e( 'Menu', 'disciple-tools-streams' ) ?>"><i class="fi-list"></i></button>
                 <div id="title"></div>
             </div>
         </div>
+        <script>
+            /* Slide-in panels: a <dialog class="slide-panel"> opened with data-panel-open="id" and closed with data-panel-close, a click outside it or Escape. */
+            document.addEventListener('click', (e) => {
+              const opener = e.target.closest('[data-panel-open]')
+              if ( opener ) {
+                document.getElementById( opener.dataset.panelOpen ).showModal()
+                return
+              }
+              const panel = e.target.closest('dialog.slide-panel')
+              if ( !panel ) {
+                return
+              }
+              const box = panel.getBoundingClientRect()
+              const outside = e.target === panel && ( e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom )
+              if ( outside || e.target.closest('[data-panel-close]') ) {
+                panel.close()
+              }
+            })
+        </script>
         <?php
     }
 
