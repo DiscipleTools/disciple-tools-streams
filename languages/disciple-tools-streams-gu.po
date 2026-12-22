@@ -3,10 +3,11 @@ msgstr ""
 "Project-Id-Version: Disciple Tools Plugins\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/disciple-tools-"
 "streams\n"
-"POT-Creation-Date: 2024-02-01T07:47:42+00:00\n"
+"POT-Creation-Date: 2026-12-22T14:05:26+00:00\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
-"Language-Team: \n"
+"Language-Team: Gujarati <https://translate.disciple.tools/projects/disciple-"
+"tools/disciple-tools-stream/gu/>\n"
 "Language: gu\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -14,50 +15,62 @@ msgstr ""
 "X-Generator: Poedit 3.2.2\n"
 
 #. Author URI of the plugin
+#: disciple-tools-streams.php:9
 msgid "https://github.com/DiscipleTools"
 msgstr "https://github.com/DiscipleTools"
 
-#: magic/magic-reports.php:121
+#: magic/magic-reports.php:124
 msgid "Reports"
 msgstr "અહેવાલો"
 
-#: magic/magic-reports.php:122
+#: magic/magic-reports.php:125
 #, fuzzy
 #| msgid "Site Reports"
 msgid "Child Reports"
 msgstr "સાઇટ અહેવાલો"
 
-#: magic/magic-reports.php:158 magic/magic-reports.php:211
+#: magic/magic-reports.php:161 magic/magic-reports.php:214
 msgid "Total Baptisms"
 msgstr "કુલ બાપ્તિસ્મા"
 
-#: magic/magic-reports.php:159 magic/magic-reports.php:212
+#: magic/magic-reports.php:162 magic/magic-reports.php:215
 #, fuzzy
 #| msgid "Key Disciples"
 msgid "Total Disciples"
 msgstr "કી શિષ્યો"
 
-#: magic/magic-reports.php:160 magic/magic-reports.php:213
+#: magic/magic-reports.php:163 magic/magic-reports.php:216
 #, fuzzy
 #| msgid "Churches"
 msgid "Total Churches"
 msgstr "ચર્ચો"
 
-#: magic/magic-reports.php:161 magic/magic-reports.php:214
+#: magic/magic-reports.php:164 magic/magic-reports.php:217
 msgid "Countries"
 msgstr "દેશો"
 
-#: magic/magic-reports.php:162 magic/magic-reports.php:215
+#: magic/magic-reports.php:165 magic/magic-reports.php:218
 msgid "States"
 msgstr "રાજ્યો"
 
-#: magic/magic-reports.php:163 magic/magic-reports.php:216
+#: magic/magic-reports.php:166 magic/magic-reports.php:219
 msgid "Counties"
 msgstr "કાઉન્ટીઓ"
 
-#: magic/magic-reports.php:484
+#: magic/magic-reports.php:579
 msgid "Add Report"
 msgstr "રિપોર્ટ ઉમેરો"
+
+#: magic/magic-reports.php:868 magic/magic-reports.php:870
+#: magic/magic-reports.php:893
+msgid "Menu"
+msgstr ""
+
+#: magic/magic-reports.php:871
+#, fuzzy
+#| msgid "Close"
+msgid "Close menu"
+msgstr "બંધ"
 
 #: metrics/-metrics-mapbox-personal-maps.php:30
 msgid "Streams Maps"
@@ -77,6 +90,12 @@ msgstr "સ્ટ્રીમ્સ"
 #| msgid "Streams Maps"
 msgid "Streams Map"
 msgstr "સ્ટ્રીમ્સ નકશા"
+
+#: metrics/metrics-public-map.php:55
+msgid ""
+"The public reports map is turned off. An administrator can turn it on in "
+"Extensions (D.T) > Streams."
+msgstr ""
 
 #: post-type/streams-post-type.php:66 post-type/streams-post-type.php:482
 msgid "Stream"
@@ -384,13 +403,13 @@ msgstr "જોડાણો"
 msgid "Other"
 msgstr "અન્ય"
 
-#: post-type/streams-post-type.php:954
+#: post-type/streams-post-type.php:953
 msgctxt "List Filters"
 msgid "Assigned to me"
 msgstr "મને સોંપેલ"
 
-#: post-type/streams-post-type.php:962 post-type/streams-post-type.php:1021
-#: post-type/streams-post-type.php:1029
+#: post-type/streams-post-type.php:961 post-type/streams-post-type.php:1020
+#: post-type/streams-post-type.php:1028
 msgctxt "List Filters"
 msgid "All"
 msgstr "બધા"
@@ -628,9 +647,6 @@ msgstr "બધા"
 #~ "In the 'Member List' field, type the name of an existing contact to add "
 #~ "them to this training."
 #~ msgstr "'સભ્યની સૂચિ' ફીલ્ડમાં, આ તાલીમમાં તેમને ઉમેરવા માટે હાલના સંપર્કનું નામ લખો."
-
-#~ msgid "Close"
-#~ msgstr "બંધ"
 
 #~ msgid "Removed %1$s: %2$s"
 #~ msgstr "%1$s દૂર કર્યું: %2$s"

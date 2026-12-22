@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Disciple Tools Plugins\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/disciple-tools-"
 "streams\n"
-"POT-Creation-Date: 2024-02-01T07:47:42+00:00\n"
+"POT-Creation-Date: 2026-12-22T14:05:26+00:00\n"
 "PO-Revision-Date: 2024-07-20 06:59+0000\n"
 "Last-Translator: Charlie Ritchie <ritchiecharlie@gmail.com>\n"
 "Language-Team: Vietnamese <https://translate.disciple.tools/projects/"
@@ -16,44 +16,56 @@ msgstr ""
 "X-Generator: Weblate 5.6.2\n"
 
 #. Author URI of the plugin
+#: disciple-tools-streams.php:9
 msgid "https://github.com/DiscipleTools"
 msgstr "https://github.com/DiscipleTools"
 
-#: magic/magic-reports.php:121
+#: magic/magic-reports.php:124
 msgid "Reports"
 msgstr "Báo cáo"
 
-#: magic/magic-reports.php:122
+#: magic/magic-reports.php:125
 msgid "Child Reports"
 msgstr "Báo cáo trẻ em"
 
-#: magic/magic-reports.php:158 magic/magic-reports.php:211
+#: magic/magic-reports.php:161 magic/magic-reports.php:214
 msgid "Total Baptisms"
 msgstr "Tổng số phép báp-têm"
 
-#: magic/magic-reports.php:159 magic/magic-reports.php:212
+#: magic/magic-reports.php:162 magic/magic-reports.php:215
 msgid "Total Disciples"
 msgstr "Tổng Số Môn đồ"
 
-#: magic/magic-reports.php:160 magic/magic-reports.php:213
+#: magic/magic-reports.php:163 magic/magic-reports.php:216
 msgid "Total Churches"
 msgstr "Tổng Điểm Nhốm"
 
-#: magic/magic-reports.php:161 magic/magic-reports.php:214
+#: magic/magic-reports.php:164 magic/magic-reports.php:217
 msgid "Countries"
 msgstr "Quốc gia"
 
-#: magic/magic-reports.php:162 magic/magic-reports.php:215
+#: magic/magic-reports.php:165 magic/magic-reports.php:218
 msgid "States"
 msgstr "Tỉnh"
 
-#: magic/magic-reports.php:163 magic/magic-reports.php:216
+#: magic/magic-reports.php:166 magic/magic-reports.php:219
 msgid "Counties"
 msgstr "Huyện"
 
-#: magic/magic-reports.php:484
+#: magic/magic-reports.php:579
 msgid "Add Report"
 msgstr "Thêm báo cáo"
+
+#: magic/magic-reports.php:868 magic/magic-reports.php:870
+#: magic/magic-reports.php:893
+msgid "Menu"
+msgstr ""
+
+#: magic/magic-reports.php:871
+#, fuzzy
+#| msgid "Close"
+msgid "Close menu"
+msgstr "Đóng"
 
 #: metrics/-metrics-mapbox-personal-maps.php:30
 msgid "Streams Maps"
@@ -71,6 +83,12 @@ msgstr "Dòng"
 #: metrics/metrics-mapbox-maps.php:30
 msgid "Streams Map"
 msgstr "Bản đồ nội dung"
+
+#: metrics/metrics-public-map.php:55
+msgid ""
+"The public reports map is turned off. An administrator can turn it on in "
+"Extensions (D.T) > Streams."
+msgstr ""
 
 #: post-type/streams-post-type.php:66 post-type/streams-post-type.php:482
 msgid "Stream"
@@ -184,7 +202,8 @@ msgctxt "Stream Status field description"
 msgid ""
 "This contact is currently on hold. It has potential of getting scheduled in "
 "the future."
-msgstr "Liên hệ này hiện đang bị treo. Nó có thể được lên lịch trong tương lai."
+msgstr ""
+"Liên hệ này hiện đang bị treo. Nó có thể được lên lịch trong tương lai."
 
 #: post-type/streams-post-type.php:178
 msgctxt "Stream Status label"
@@ -368,13 +387,13 @@ msgstr "Kết nối"
 msgid "Other"
 msgstr "Khác"
 
-#: post-type/streams-post-type.php:954
+#: post-type/streams-post-type.php:953
 msgctxt "List Filters"
 msgid "Assigned to me"
 msgstr "Phân công cho tôi"
 
-#: post-type/streams-post-type.php:962 post-type/streams-post-type.php:1021
-#: post-type/streams-post-type.php:1029
+#: post-type/streams-post-type.php:961 post-type/streams-post-type.php:1020
+#: post-type/streams-post-type.php:1028
 msgctxt "List Filters"
 msgid "All"
 msgstr "Tất cả"
@@ -621,9 +640,6 @@ msgstr "Tất cả"
 #~ msgstr ""
 #~ "Trong trường 'Danh sách Thành viên', hãy nhập tên của một liên hệ hiện có "
 #~ "để thêm họ vào khóa đào tạo này."
-
-#~ msgid "Close"
-#~ msgstr "Đóng"
 
 #~ msgid "Removed %1$s: %2$s"
 #~ msgstr "Đã xóa %1$s: %2$s"

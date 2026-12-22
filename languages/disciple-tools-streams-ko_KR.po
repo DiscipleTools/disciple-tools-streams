@@ -3,11 +3,11 @@ msgstr ""
 "Project-Id-Version: Disciple Tools Plugins\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/disciple-tools-"
 "streams\n"
-"POT-Creation-Date: 2024-02-01T07:47:42+00:00\n"
+"POT-Creation-Date: 2026-12-22T14:05:26+00:00\n"
 "PO-Revision-Date: 2024-09-14 07:59+0000\n"
 "Last-Translator: Zack Han <suburbanideal@gmail.com>\n"
-"Language-Team: Korean <https://translate.disciple.tools/projects/"
-"disciple-tools/disciple-tools-stream/ko_KR/>\n"
+"Language-Team: Korean <https://translate.disciple.tools/projects/disciple-"
+"tools/disciple-tools-stream/ko_KR/>\n"
 "Language: ko_KR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -16,50 +16,62 @@ msgstr ""
 "X-Generator: Weblate 5.7.2\n"
 
 #. Author URI of the plugin
+#: disciple-tools-streams.php:9
 msgid "https://github.com/DiscipleTools"
 msgstr "https://github.com/DiscipleTools"
 
-#: magic/magic-reports.php:121
+#: magic/magic-reports.php:124
 msgid "Reports"
 msgstr "보고서"
 
-#: magic/magic-reports.php:122
+#: magic/magic-reports.php:125
 #, fuzzy
 #| msgid "Site Reports"
 msgid "Child Reports"
 msgstr "사이트 보고서"
 
-#: magic/magic-reports.php:158 magic/magic-reports.php:211
+#: magic/magic-reports.php:161 magic/magic-reports.php:214
 msgid "Total Baptisms"
 msgstr "총 세례"
 
-#: magic/magic-reports.php:159 magic/magic-reports.php:212
+#: magic/magic-reports.php:162 magic/magic-reports.php:215
 #, fuzzy
 #| msgid "Key Disciples"
 msgid "Total Disciples"
 msgstr "주요 제자"
 
-#: magic/magic-reports.php:160 magic/magic-reports.php:213
+#: magic/magic-reports.php:163 magic/magic-reports.php:216
 #, fuzzy
 #| msgid "Churches"
 msgid "Total Churches"
 msgstr "교회"
 
-#: magic/magic-reports.php:161 magic/magic-reports.php:214
+#: magic/magic-reports.php:164 magic/magic-reports.php:217
 msgid "Countries"
 msgstr "국가"
 
-#: magic/magic-reports.php:162 magic/magic-reports.php:215
+#: magic/magic-reports.php:165 magic/magic-reports.php:218
 msgid "States"
 msgstr "상태"
 
-#: magic/magic-reports.php:163 magic/magic-reports.php:216
+#: magic/magic-reports.php:166 magic/magic-reports.php:219
 msgid "Counties"
 msgstr "카운티"
 
-#: magic/magic-reports.php:484
+#: magic/magic-reports.php:579
 msgid "Add Report"
 msgstr "보고서 추가"
+
+#: magic/magic-reports.php:868 magic/magic-reports.php:870
+#: magic/magic-reports.php:893
+msgid "Menu"
+msgstr ""
+
+#: magic/magic-reports.php:871
+#, fuzzy
+#| msgid "Close"
+msgid "Close menu"
+msgstr "닫기"
 
 #: metrics/-metrics-mapbox-personal-maps.php:30
 msgid "Streams Maps"
@@ -79,6 +91,12 @@ msgstr "스트림"
 #| msgid "Streams Maps"
 msgid "Streams Map"
 msgstr "스트림지도"
+
+#: metrics/metrics-public-map.php:55
+msgid ""
+"The public reports map is turned off. An administrator can turn it on in "
+"Extensions (D.T) > Streams."
+msgstr ""
 
 #: post-type/streams-post-type.php:66 post-type/streams-post-type.php:482
 msgid "Stream"
@@ -386,13 +404,13 @@ msgstr "사이"
 msgid "Other"
 msgstr "다른"
 
-#: post-type/streams-post-type.php:954
+#: post-type/streams-post-type.php:953
 msgctxt "List Filters"
 msgid "Assigned to me"
 msgstr "나에게 할당 됨"
 
-#: post-type/streams-post-type.php:962 post-type/streams-post-type.php:1021
-#: post-type/streams-post-type.php:1029
+#: post-type/streams-post-type.php:961 post-type/streams-post-type.php:1020
+#: post-type/streams-post-type.php:1028
 msgctxt "List Filters"
 msgid "All"
 msgstr "모두"
@@ -631,9 +649,6 @@ msgstr "모두"
 #~ "them to this training."
 #~ msgstr ""
 #~ "'멤버 목록'필드에 기존 연락처의 이름을 입력하여이 교육에 추가합니다."
-
-#~ msgid "Close"
-#~ msgstr "닫기"
 
 #~ msgid "Removed %1$s: %2$s"
 #~ msgstr "%1$s 삭제 :  %2$s"
